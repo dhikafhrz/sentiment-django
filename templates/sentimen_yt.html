@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scraper & Sentimen YouTube</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 30px; background-color: #f4f4f9;">
+    <div style="max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px;">
+        <h2 style="color: #d32f2f;">📺 YouTube Comment Sentiment Analysis</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="url_youtube" style="width: 100%; padding: 10px; margin-bottom: 15px;" placeholder="Masukkan URL YouTube (Contoh: https://www.youtube.com/watch?v=...)" value="{{ url_input }}" required>
+            <button type="submit" style="background-color: #d32f2f; color: white; padding: 10px 20px; border: none; cursor: pointer;">Scrape & Analisis</button>
+        </form>
+
+        {% if hasil_analisis %}
+            <h3 style="margin-top: 30px;">Hasil Analisis 15 Komentar Teratas:</h3>
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <!-- Menggunakan perulangan DTL bawaan Django[cite: 1] -->
+                {% for item in hasil_analisis %}
+                    <div style="padding: 15px; border: 1px solid #ddd; border-radius: 5px; background: #fafafa;">
+                        <p style="margin: 0 0 10px 0; font-size: 15px;">"{{ item.teks }}"</p>
+                        <span style="font-weight: bold;">{{ item.sentimen }}</span> 
+                        <span style="font-size: 12px; color: #888;">(Keyakinan AI: {{ item.skor }}%)</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

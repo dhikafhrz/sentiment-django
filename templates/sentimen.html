@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analisis Sentimen AI</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 40px; background-color: #f4f4f9;">
+    <div style="max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <h2 style="color: #2c3e50;">🔍 Analisis Sentimen Komentar</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <textarea name="komentar" rows="4" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 5px; border: 1px solid #ccc;" placeholder="Ketik atau paste komentar bahasa Indonesia di sini..." required>{{ teks_input }}</textarea>
+            <br>
+            <button type="submit" style="background-color: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; width: 100%;">Analisis Teks</button>
+        </form>
+
+        {% if hasil %}
+            <div style="margin-top: 25px; padding: 15px; background-color: #e9ecef; border-radius: 5px; text-align: center;">
+                <p style="margin: 0; font-size: 14px; color: #666;">Hasil Analisis AI:</p>
+                <h2 style="margin: 10px 0;">{{ hasil }}</h2>
+                <p style="margin: 0; font-size: 12px; color: #888;">Tingkat Keyakinan: <strong>{{ skor }}%</strong></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
